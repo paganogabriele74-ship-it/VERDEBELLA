@@ -10,7 +10,7 @@
 
   const initialArticles = [];
 
-  const initialCustomers = ["PAGANOPIANTE", "I GIARDINI DI GIULIA", "ALTRO"];
+  const initialCustomers = ["PAGANOPIANTE", "I GIARDINI DI GIULIA", "PAGANOFIORI", "DIMENSIONE VERDE"];
   const loginUsers = [
     "Gabriele Pagano",
     "Carlo Pagano",
@@ -57,6 +57,7 @@
     },
     errors: {},
     importStatus: "",
+    mobileMenuOpen: false,
   };
 
   function mergeArticles(extraArticles = []) {
@@ -238,7 +239,15 @@
     ].filter(Boolean);
     if (visibleTabs.length <= 1) return "";
     const countClass = `tabs-${visibleTabs.length}`;
-    return `<nav class="nav-tabs ${countClass}">${visibleTabs.join("")}</nav>`;
+    return `
+      <div class="mobile-menu-shell">
+        <button class="mobile-menu-button" data-action="toggle-mobile-menu" type="button" aria-expanded="${state.mobileMenuOpen ? "true" : "false"}">
+          <span class="hamburger-lines"><i></i><i></i><i></i></span>
+          <strong>Menu</strong>
+        </button>
+        <nav class="nav-tabs ${countClass} ${state.mobileMenuOpen ? "open" : ""}">${visibleTabs.join("")}</nav>
+      </div>
+    `;
   }
 
   function renderNewRecord() {
@@ -306,15 +315,9 @@
             <div class="smart-grid">
               <div class="field full ${form.tipoUscita === "Vendita" ? "" : "hidden"}" id="customerBlock">
                 <label for="cliente">Cliente</label>
-                <select id="cliente" name="cliente">
-                  ${initialCustomers.map((customer) => `<option value="${customer}" ${form.cliente === customer ? "selected" : ""}>${customer}</option>`).join("")}
-                </select>
+                <input id="cliente" name="cliente" list="customersList" placeholder="Cerca o scrivi cliente" value="${escapeAttr(form.cliente)}" autocomplete="off" />
+                <datalist id="customersList">${initialCustomers.map((customer) => `<option value="${escapeAttr(customer)}"></option>`).join("")}</datalist>
                 <div class="error">${state.errors.cliente || ""}</div>
-              </div>
-              <div class="field full ${form.tipoUscita === "Vendita" && form.cliente === "ALTRO" ? "" : "hidden"}" id="customCustomerBlock">
-                <label for="clienteAltro">Cliente personalizzato</label>
-                <input id="clienteAltro" name="clienteAltro" placeholder="Inserisci cliente" value="${escapeAttr(form.clienteAltro)}" />
-                <div class="error">${state.errors.clienteAltro || ""}</div>
               </div>
               ${field("Note", "note", `<textarea id="note" name="note" placeholder="Facoltativo">${escapeHtml(form.note)}</textarea>`, true)}
             </div>
@@ -632,8 +635,13 @@
     document.querySelectorAll("[data-view]").forEach((button) => {
       button.addEventListener("click", () => {
         state.view = button.dataset.view;
+        state.mobileMenuOpen = false;
         render();
       });
+    });
+    document.querySelector("[data-action='toggle-mobile-menu']")?.addEventListener("click", () => {
+      state.mobileMenuOpen = !state.mobileMenuOpen;
+      render();
     });
 
     document.querySelector("[data-action='change-operator']")?.addEventListener("click", () => {
@@ -801,7 +809,6 @@
       data: elements.data?.value || today(),
       items: items.length ? items : [blankItem()],
       cliente: elements.cliente?.value || state.form.cliente,
-      clienteAltro: elements.clienteAltro?.value.trim() || "",
       note: elements.note?.value.trim() || "",
     };
   }
@@ -821,7 +828,6 @@
     if (!state.form.tipoUscita) errors.tipoUscita = "Seleziona il tipo uscita.";
     if (state.form.tipoUscita === "Vendita") {
       if (!state.form.cliente) errors.cliente = "Seleziona il cliente.";
-      if (state.form.cliente === "ALTRO" && !state.form.clienteAltro) errors.clienteAltro = "Inserisci il cliente.";
     }
     state.errors = errors;
     return !errors.itemsError && !errors.tipoUscita && !errors.cliente && !errors.clienteAltro;
@@ -843,7 +849,7 @@
       lotto: item.lotto,
       quantita: Number(item.quantita),
       tipoUscita: state.form.tipoUscita,
-      cliente: state.form.tipoUscita === "Vendita" ? (state.form.cliente === "ALTRO" ? state.form.clienteAltro : state.form.cliente) : "",
+      cliente: state.form.tipoUscita === "Vendita" ? state.form.cliente : "",
       note: state.form.note,
       operatore: state.operator,
       createdAt,

@@ -247,6 +247,15 @@ h1 {
   backdrop-filter: blur(16px);
 }
 
+.mobile-menu-shell {
+  display: grid;
+  gap: 8px;
+}
+
+.mobile-menu-button {
+  display: none;
+}
+
 .nav-tabs.tabs-5 {
   grid-template-columns: repeat(5, 1fr);
 }
@@ -1003,20 +1012,21 @@ tbody tr:hover {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 719px) {
   .app-shell {
-    padding: 12px;
+    padding: 10px;
+    overflow-x: hidden;
   }
 
   .login-page {
-    padding: 14px;
+    padding: 12px;
   }
 
   .login-card,
   .panel,
   .export-panel {
-    border-radius: 20px;
-    padding: 16px;
+    border-radius: 18px;
+    padding: 14px;
   }
 
   .header-top {
@@ -1026,12 +1036,13 @@ tbody tr:hover {
 
   .brand {
     align-items: flex-start;
+    width: 100%;
   }
 
   .brand-logo {
-    width: 48px;
-    height: 48px;
-    border-radius: 15px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
   }
 
   .operator-pill {
@@ -1043,8 +1054,17 @@ tbody tr:hover {
     flex-wrap: wrap;
   }
 
+  .link-button {
+    width: 100%;
+    text-align: center;
+  }
+
   .welcome-strip {
     padding-top: 2px;
+  }
+
+  .welcome-strip h2 {
+    font-size: 1.42rem;
   }
 
   .stats-grid {
@@ -1060,7 +1080,7 @@ tbody tr:hover {
 
   .brand-wordmark,
   .header-wordmark {
-    width: min(240px, 68vw);
+    width: min(220px, 70vw);
   }
 
   .nav-tabs {
@@ -1070,13 +1090,55 @@ tbody tr:hover {
     padding: 6px;
   }
 
-  .tab-button span {
+  .mobile-menu-button {
+    min-height: 50px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    border-radius: 18px;
+    background: var(--sage-dark);
+    color: white;
+    box-shadow: 0 10px 22px rgba(79, 115, 88, 0.2);
+    font-weight: 900;
+  }
+
+  .hamburger-lines {
+    width: 22px;
+    display: grid;
+    gap: 4px;
+  }
+
+  .hamburger-lines i {
+    display: block;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .mobile-menu-button strong {
+    margin-left: 2px;
+  }
+
+  .nav-tabs {
     display: none;
+  }
+
+  .nav-tabs.open {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .tab-button span {
+    display: inline;
   }
 
   .tab-button {
     min-height: 52px;
     border-radius: 14px;
+    justify-content: flex-start;
+    padding: 0 16px;
   }
 
   .filters-row {
@@ -1095,12 +1157,27 @@ tbody tr:hover {
   }
 
   .smart-section {
-    padding: 12px;
-    border-radius: 18px;
+    padding: 10px;
+    border-radius: 16px;
+    background: white;
   }
 
   .smart-section-title {
     align-items: flex-start;
+  }
+
+  .smart-section-title > span {
+    width: 30px;
+    height: 30px;
+    border-radius: 11px;
+  }
+
+  .smart-section-title h3 {
+    font-size: 0.98rem;
+  }
+
+  .smart-section-title p {
+    font-size: 0.82rem;
   }
 
   .compact-button {
@@ -1113,10 +1190,37 @@ tbody tr:hover {
     flex-direction: column;
   }
 
+  .item-row {
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .field input,
+  .field textarea,
+  .field select,
+  .prefix-field,
+  .segment {
+    min-height: 50px;
+    border-radius: 15px;
+  }
+
+  .prefix-field span {
+    min-height: 50px;
+  }
+
+  .quantity-input {
+    font-size: 1.12rem;
+  }
+
   .save-bar {
-    position: sticky;
-    bottom: 10px;
-    z-index: 5;
+    position: static;
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .primary-button {
+    min-height: 56px;
+    border-radius: 16px;
   }
 
   .trend-row,
