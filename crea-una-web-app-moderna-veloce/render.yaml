@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: registro-uscite-verde-bella
+    runtime: static
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
